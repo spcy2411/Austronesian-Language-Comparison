@@ -1,9 +1,9 @@
 [
   {
-    "selector": "#xiuwen",
+    "selector": "#ID-MA",
     "color": "#B3E5FC",
     "isClicked": false,
-    "text": "修文县",
+    "text": "Ambon Malay",
     "fontSize": 1.5,
     "textPositon": {
       "x": 250,
