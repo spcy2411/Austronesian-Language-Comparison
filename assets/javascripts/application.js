@@ -12,6 +12,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var langName = querySelector(".js-lang-name");
   var countryName = querySelector(".js-popup-country");
   var wordTitle = querySelector(".js-popup-word");
+  var textEl = querySelector(".js-popup-text");
   var errorMsg = querySelector(".js-popup-error");
   var wordPicker = querySelector(".js-word-picker");
   var langPicker = querySelector(".js-lang-picker");
@@ -19,6 +20,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var HIGHLIGHT = "#FFC107"; // amber
   var words = [];
   var languages = [];
+  var texts = {}; // texts[wordId][languageId] -> text shown in the popup
   var currentWord = null;
   var currentLang = null;
   var ring = null; // marker drawn around very small countries (e.g. Palau)
@@ -69,6 +71,7 @@ document.addEventListener("DOMContentLoaded", function () {
     wordTitle.textContent = currentWord.label;
     langName.textContent = lang.label;
     countryName.textContent = lang.countryName;
+    textEl.textContent = (texts[currentWord.id] || {})[lang.id] || "";
     errorMsg.hidden = true;
     audio.pause();
     audio.setAttribute("src", "assets/audio/" + currentWord.id + "/" + lang.id + ".wav");
@@ -126,10 +129,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
     Promise.all([
       getJSON("assets/javascripts/data/words.json"),
-      getJSON("assets/javascripts/data/languages.json")
+      getJSON("assets/javascripts/data/languages.json"),
+      getJSON("assets/javascripts/data/texts.json").catch(function () { return {}; })
     ]).then(function (data) {
       words = data[0];
       languages = data[1];
+      texts = data[2];
 
       words.forEach(function (word) {
         makeButton(wordPicker, word.id, word.label, function () { selectWord(word); });

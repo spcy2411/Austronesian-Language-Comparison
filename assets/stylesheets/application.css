@@ -648,3 +648,10 @@ a {
 .popup {
   max-width: 320px;
   pointer-events: auto; }
+
+.popup-text {
+  margin: 0 0 1rem;
+  font-size: 1.4rem;
+  font-style: italic; }
+  .popup-text:empty {
+    display: none; }

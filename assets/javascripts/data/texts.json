@@ -1,0 +1,96 @@
+{
+  "bird": {
+    "ambonese-malay": "BURUNG",
+    "palauan": "suebek-el-charm",
+    "pohnpeian": "menpihr"
+  },
+  "cry": {
+    "ambonese-malay": "MENANGIS",
+    "palauan": "lmangel",
+    "pohnpeian": "seng"
+  },
+  "dog": {
+    "ambonese-malay": "ANJING",
+    "palauan": "bilis",
+    "pohnpeian": "kidi"
+  },
+  "egg": {
+    "ambonese-malay": "TELUR",
+    "palauan": "ngais",
+    "pohnpeian": "kutohr"
+  },
+  "eye": {
+    "palauan": "mad",
+    "pohnpeian": "mas"
+  },
+  "father": {
+    "ambonese-malay": "PAPA",
+    "palauan": "chedam",
+    "pohnpeian": "pahpa"
+  },
+  "fire": {
+    "ambonese-malay": "API",
+    "palauan": "ngau"
+  },
+  "fish": {
+    "ambonese-malay": "IKAN",
+    "palauan": "ngikel",
+    "pohnpeian": "mwahmw"
+  },
+  "five": {
+    "ambonese-malay": "LIMA"
+  },
+  "i": {
+    "ambonese-malay": "BETA",
+    "palauan": "ngak",
+    "pohnpeian": "ngehi"
+  },
+  "moon": {
+    "ambonese-malay": "BULAN",
+    "palauan": "buil",
+    "pohnpeian": "maram"
+  },
+  "mother": {
+    "ambonese-malay": "MAMA",
+    "palauan": "chedil"
+  },
+  "mountain": {
+    "ambonese-malay": "GUNUNG",
+    "palauan": "rois",
+    "pohnpeian": "dohl"
+  },
+  "red": {
+    "ambonese-malay": "MERAH",
+    "palauan": "bekerkard",
+    "pohnpeian": "weitahta"
+  },
+  "skin": {
+    "ambonese-malay": "KULIT",
+    "palauan": "budel",
+    "pohnpeian": "kihl"
+  },
+  "spider": {
+    "ambonese-malay": "LABA LABA",
+    "pohnpeian": "sipaider"
+  },
+  "star": {
+    "ambonese-malay": "BINTANG",
+    "palauan": "btuch",
+    "pohnpeian": "usu"
+  },
+  "sun": {
+    "ambonese-malay": "MATAHARI",
+    "palauan": "sils",
+    "pohnpeian": "ketipin"
+  },
+  "water": {
+    "ambonese-malay": "AIR",
+    "palauan": "ralm",
+    "pohnpeian": "pihl"
+  },
+  "worm": {
+    "ambonese-malay": "CACING",
+    "palauan": "chulad",
+    "pohnpeian": "kamwetel"
+  }
+}
