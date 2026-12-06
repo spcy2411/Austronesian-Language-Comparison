@@ -7,56 +7,69 @@ document.addEventListener("DOMContentLoaded", function () {
   var svg = Snap("#svg");
   svg.attr({ viewBox: [0, 0, 1000, 1000] });
 
+  var popup = querySelector(".js-popup");
+  var audio = querySelector(".js-audio-city");
+  var title = querySelector(".js-path-name");
+  var errorMsg = querySelector(".js-popup-error");
+
+  function openPopup(name, file) {
+    title.textContent = name;
+    errorMsg.hidden = true;
+    audio.pause();
+    audio.setAttribute("src", "assets/audio/" + file + ".wav");
+    audio.load();
+    popup.hidden = false;
+    audio.play().catch(function (err) {
+      console.error("Playback failed for " + audio.src + ":", err);
+    });
+  }
+
+  function closePopup() {
+    audio.pause();
+    popup.hidden = true;
+  }
+
+  audio.addEventListener("error", function () {
+    errorMsg.hidden = false;
+  });
+  querySelector(".js-popup-close").addEventListener("click", closePopup);
+  popup.addEventListener("click", function (e) {
+    if (e.target === popup) closePopup(); // click on backdrop
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !popup.hidden) closePopup();
+  });
+
   Snap.load("assets/images/map.svg", function (map) {
-    var audio = querySelector(".js-audio-city");
-
-    function bindClick(selector, name) {
-      var file = selector.replace(/^#/, ""); // "#PH" or "PH" -> "PH"
-      svg.select(selector).click(function () {
-
-        audio.classList.remove("animate-name");
-
-        setTimeout(function () {
-          audio.pause();
-          audio.setAttribute("src", "assets/audio/" + file + ".wav");
-          audio.load();
-          audio.play().catch(function (err) {
-            console.error("Playback failed for " + audio.src + ":", err);
-          });
-          audio.classList.add("animate-name");
-          querySelector(".js-path-name").textContent = " / " + name;
-        }, 500);
-      });
-    }
-
     function loadPaths() {
       fetch("assets/javascripts/data/path.json")
         .then(function (res) { return res.json(); })
         .then(function (paths) {
-          paths.map(function (item, i) {
+          paths.forEach(function (item, i) {
             // Ensure an id selector ("PH" -> "#PH")
             if (item.selector.charAt(0) !== "#") item.selector = "#" + item.selector;
+            var el = svg.select(item.selector);
+            if (!el) return; // not in this map
+
             svg.text(item.textPositon.x, item.textPositon.y, item.text).attr({
               fontSize: item.fontSize + "rem",
-              fill: "#333"
+              fill: "#333",
+              "pointer-events": "none"
             });
 
-            svg.select(item.selector).click(function () {
-              svg.select(item.selector).animate({ fill: "white" }, 400);
+            el.attr({ cursor: "pointer" });
+            el.click(function () {
+              el.animate({ fill: "white" }, 400);
               paths.forEach(function (p) {
-                if (!p.isClicked) {
-                  svg.select(p.selector).attr({ fill: p.color });
+                var other = svg.select(p.selector);
+                if (other && other !== el && !p.isClicked) {
+                  other.attr({ fill: p.color });
                 }
               });
+              openPopup(item.text, item.selector.slice(1));
             });
 
-            bindClick(item.selector, item.text);
-
-            svg.select(item.selector).animate(
-              { fill: item.color, stroke: "#333" },
-              1000 + 100 * i,
-              mina.bounce
-            );
+            el.animate({ fill: item.color, stroke: "#333" }, 1000 + 100 * i, mina.bounce);
           });
         })
         .catch(function (err) { console.error(err); });

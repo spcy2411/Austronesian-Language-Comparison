@@ -24,21 +24,7 @@ Austronesian Language Comparison Website
 </div>
 </header>
 <main class='main' role='main'>
-<section class='layout layout-left'>
-<div class='thumbnail thumbnail-popup'>
-<audio class="audio-player js-audio-city" controls preload="none"></audio>
-<div class='caption text-center'>
-<snap class='js-path-name'></snap>
-</h3>
-<p>
-<a href="https://en.wikipedia.org/wiki/Guiyang">Map Source</a>
-<small>-</small>
-<a href="https://unsplash.com/">Image Source</a>
-</p>
-</div>
-</div>
-</section>
-<section class='layout layout-right js-map-loading map-loading-layout'>
+<section class='layout layout-map js-map-loading map-loading-layout'>
 <div class='map-layout js-map-layout'>
 <div class='is-loading js-is-loading'>
 <p>
@@ -49,6 +35,16 @@ Loading ....
 </div>
 </section>
 </main>
+
+
+<div class='popup-backdrop js-popup' hidden>
+<div class='popup' role='dialog' aria-modal='true' aria-labelledby='popup-title'>
+<button class='popup-close js-popup-close' type='button' aria-label='Close'>&times;</button>
+<h3 id='popup-title' class='js-path-name'></h3>
+<audio class='audio-player js-audio-city' controls preload='none'></audio>
+<p class='popup-error js-popup-error' hidden>Audio not available yet.</p>
+</div>
+</div>
 
 <script src="//cdnjs.cloudflare.com/ajax/libs/snap.svg/0.4.1/snap.svg-min.js"></script><script src="assets/javascripts/application.js"></script>
 
