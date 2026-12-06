@@ -48,9 +48,16 @@ document.addEventListener("DOMContentLoaded", function () {
     if (el) {
       el.animate({ fill: HIGHLIGHT }, 400);
       if (lang.ring) {
-        // tiny/scattered country: draw a ring around it so it is easy to spot
-        var box = el.getBBox();
-        ring = el.parent().ellipse(box.cx, box.cy, box.width / 2 + 12, box.height / 2 + 12)
+        // ring === true  -> circle the whole (tiny/scattered) country
+        // ring === {x, y, rx, ry} -> circle one spot on the map (e.g. Ambon)
+        var r = lang.ring, cx, cy, rx, ry;
+        if (r === true) {
+          var box = el.getBBox();
+          cx = box.cx; cy = box.cy; rx = box.width / 2 + 12; ry = box.height / 2 + 12;
+        } else {
+          cx = r.x; cy = r.y; rx = r.rx; ry = r.ry;
+        }
+        ring = el.parent().ellipse(cx, cy, rx, ry)
           .attr({ fill: "none", stroke: "#E53935", strokeWidth: 2, "pointer-events": "none" });
       }
     }

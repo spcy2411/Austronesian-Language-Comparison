@@ -10,7 +10,12 @@
       "y": 668
     },
     "fontSize": 1.2,
-    "ring": false
+    "ring": {
+      "x": 464,
+      "y": 566,
+      "rx": 13,
+      "ry": 13
+    }
   },
   {
     "id": "palauan",
