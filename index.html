@@ -24,6 +24,10 @@ Austronesian Language Comparison Website
 </div>
 </header>
 <main class='main' role='main'>
+<section class='layout word-picker-layout'>
+<p class='word-picker-label'>Choose a word, then click a country:</p>
+<div class='word-picker js-word-picker' role='group' aria-label='Words'></div>
+</section>
 <section class='layout layout-map js-map-loading map-loading-layout'>
 <div class='map-layout js-map-layout'>
 <div class='is-loading js-is-loading'>
@@ -40,6 +44,7 @@ Loading ....
 <div class='popup-backdrop js-popup' hidden>
 <div class='popup' role='dialog' aria-modal='true' aria-labelledby='popup-title'>
 <button class='popup-close js-popup-close' type='button' aria-label='Close'>&times;</button>
+<p class='popup-word js-popup-word'></p>
 <h3 id='popup-title' class='js-path-name'></h3>
 <audio class='audio-player js-audio-city' controls preload='none'></audio>
 <p class='popup-error js-popup-error' hidden>Audio not available yet.</p>

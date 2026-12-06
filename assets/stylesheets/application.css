@@ -595,3 +595,37 @@ a {
   100% {
     opacity: 1;
     transform: none; } }
+
+/* Word picker */
+.word-picker-layout {
+  max-width: 1000px;
+  width: 100%;
+  margin: 0 auto; }
+
+.word-picker-label {
+  margin: 0 0 0.75rem;
+  font-weight: bold; }
+
+.word-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem; }
+
+.word-btn {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid #0336ff;
+  border-radius: 999px;
+  background: #fff;
+  color: #0336ff;
+  font-weight: bold;
+  cursor: pointer; }
+  .word-btn:hover, .word-btn:focus {
+    background: #eef1ff; }
+  .word-btn.active {
+    background: #0336ff;
+    color: #fff; }
+
+.popup-word {
+  margin: 0 0 0.25rem;
+  font-size: 1.75rem;
+  font-weight: bold; }

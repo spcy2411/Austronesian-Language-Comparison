@@ -1,0 +1,264 @@
+diff --git a/assets/javascripts/application.js b/assets/javascripts/application.js
+index 8447a68..cc58412 100644
+--- a/assets/javascripts/application.js
++++ b/assets/javascripts/application.js
+@@ -10,13 +10,23 @@ document.addEventListener("DOMContentLoaded", function () {
+   var popup = querySelector(".js-popup");
+   var audio = querySelector(".js-audio-city");
+   var title = querySelector(".js-path-name");
++  var wordTitle = querySelector(".js-popup-word");
+   var errorMsg = querySelector(".js-popup-error");
++  var picker = querySelector(".js-word-picker");
+ 
+-  function openPopup(name, file) {
+-    title.textContent = name;
++  var words = [];
++  var currentWord = null; // { id, label }
++
++  // ---- Popup ---------------------------------------------------------
++  // Audio files live at assets/audio/<word id>/<country id>.wav
++  // e.g. assets/audio/water/PH.wav
++  function openPopup(countryName, countryId) {
++    if (!currentWord) return;
++    wordTitle.textContent = currentWord.label;
++    title.textContent = countryName;
+     errorMsg.hidden = true;
+     audio.pause();
+-    audio.setAttribute("src", "assets/audio/" + file + ".wav");
++    audio.setAttribute("src", "assets/audio/" + currentWord.id + "/" + countryId + ".wav");
+     audio.load();
+     popup.hidden = false;
+     audio.play().catch(function (err) {
+@@ -40,6 +50,37 @@ document.addEventListener("DOMContentLoaded", function () {
+     if (e.key === "Escape" && !popup.hidden) closePopup();
+   });
+ 
++  // ---- Word picker ---------------------------------------------------
++  function selectWord(word) {
++    currentWord = word;
++    closePopup();
++    Array.prototype.forEach.call(picker.children, function (btn) {
++      var active = btn.getAttribute("data-id") === word.id;
++      btn.classList.toggle("active", active);
++      btn.setAttribute("aria-pressed", active);
++    });
++  }
++
++  function loadWords() {
++    return fetch("assets/javascripts/data/words.json")
++      .then(function (res) { return res.json(); })
++      .then(function (list) {
++        words = list;
++        words.forEach(function (word) {
++          var btn = document.createElement("button");
++          btn.type = "button";
++          btn.className = "word-btn";
++          btn.textContent = word.label;
++          btn.setAttribute("data-id", word.id);
++          btn.addEventListener("click", function () { selectWord(word); });
++          picker.appendChild(btn);
++        });
++        if (words.length) selectWord(words[0]);
++      })
++      .catch(function (err) { console.error(err); });
++  }
++
++  // ---- Map -----------------------------------------------------------
+   Snap.load("assets/images/map.svg", function (map) {
+     function loadPaths() {
+       fetch("assets/javascripts/data/path.json")
+@@ -51,14 +92,14 @@ document.addEventListener("DOMContentLoaded", function () {
+             var el = svg.select(item.selector);
+             if (!el) return; // not in this map
+ 
+-            svg.text(item.textPositon.x, item.textPositon.y, item.text).attr({
++            var countryId = item.selector.slice(1);
++            var label = svg.text(item.textPositon.x, item.textPositon.y, item.text).attr({
+               fontSize: item.fontSize + "rem",
+               fill: "#333",
+-              "pointer-events": "none"
++              cursor: "pointer"
+             });
+ 
+-            el.attr({ cursor: "pointer" });
+-            el.click(function () {
++            function onSelect() {
+               el.animate({ fill: "white" }, 400);
+               paths.forEach(function (p) {
+                 var other = svg.select(p.selector);
+@@ -66,8 +107,12 @@ document.addEventListener("DOMContentLoaded", function () {
+                   other.attr({ fill: p.color });
+                 }
+               });
+-              openPopup(item.text, item.selector.slice(1));
+-            });
++              openPopup(item.text, countryId);
++            }
++
++            el.attr({ cursor: "pointer" });
++            el.click(onSelect);      // click the country shape
++            label.click(onSelect);   // or the country name
+ 
+             el.animate({ fill: item.color, stroke: "#333" }, 1000 + 100 * i, mina.bounce);
+           });
+@@ -79,4 +124,6 @@ document.addEventListener("DOMContentLoaded", function () {
+     svg.append(map);
+     loadPaths();
+   });
++
++  loadWords();
+ });
+diff --git a/assets/javascripts/data/words.json b/assets/javascripts/data/words.json
+new file mode 100644
+index 0000000..18c19b4
+--- /dev/null
++++ b/assets/javascripts/data/words.json
+@@ -0,0 +1,82 @@
++[
++  {
++    "id": "one",
++    "label": "one"
++  },
++  {
++    "id": "two",
++    "label": "two"
++  },
++  {
++    "id": "three",
++    "label": "three"
++  },
++  {
++    "id": "four",
++    "label": "four"
++  },
++  {
++    "id": "five",
++    "label": "five"
++  },
++  {
++    "id": "eye",
++    "label": "eye"
++  },
++  {
++    "id": "ear",
++    "label": "ear"
++  },
++  {
++    "id": "nose",
++    "label": "nose"
++  },
++  {
++    "id": "mouth",
++    "label": "mouth"
++  },
++  {
++    "id": "hand",
++    "label": "hand"
++  },
++  {
++    "id": "water",
++    "label": "water"
++  },
++  {
++    "id": "fire",
++    "label": "fire"
++  },
++  {
++    "id": "sun",
++    "label": "sun"
++  },
++  {
++    "id": "moon",
++    "label": "moon"
++  },
++  {
++    "id": "rain",
++    "label": "rain"
++  },
++  {
++    "id": "stone",
++    "label": "stone"
++  },
++  {
++    "id": "tree",
++    "label": "tree"
++  },
++  {
++    "id": "fish",
++    "label": "fish"
++  },
++  {
++    "id": "dog",
++    "label": "dog"
++  },
++  {
++    "id": "bird",
++    "label": "bird"
++  }
++]
+\ No newline at end of file
+diff --git a/assets/stylesheets/application.css b/assets/stylesheets/application.css
+index 8bd875a..4bb63cd 100644
+--- a/assets/stylesheets/application.css
++++ b/assets/stylesheets/application.css
+@@ -595,3 +595,37 @@ a {
+   100% {
+     opacity: 1;
+     transform: none; } }
++
++/* Word picker */
++.word-picker-layout {
++  max-width: 1000px;
++  width: 100%;
++  margin: 0 auto; }
++
++.word-picker-label {
++  margin: 0 0 0.75rem;
++  font-weight: bold; }
++
++.word-picker {
++  display: flex;
++  flex-wrap: wrap;
++  gap: 0.5rem; }
++
++.word-btn {
++  padding: 0.4rem 0.9rem;
++  border: 1px solid #0336ff;
++  border-radius: 999px;
++  background: #fff;
++  color: #0336ff;
++  font-weight: bold;
++  cursor: pointer; }
++  .word-btn:hover, .word-btn:focus {
++    background: #eef1ff; }
++  .word-btn.active {
++    background: #0336ff;
++    color: #fff; }
++
++.popup-word {
++  margin: 0 0 0.25rem;
++  font-size: 1.75rem;
++  font-weight: bold; }
+diff --git a/index.html b/index.html
+index 3ebe4f0..a89855d 100644
+--- a/index.html
++++ b/index.html
+@@ -24,6 +24,10 @@ Austronesian Language Comparison Website
+ </div>
+ </header>
+ <main class='main' role='main'>
++<section class='layout word-picker-layout'>
++<p class='word-picker-label'>Choose a word, then click a country:</p>
++<div class='word-picker js-word-picker' role='group' aria-label='Words'></div>
++</section>
+ <section class='layout layout-map js-map-loading map-loading-layout'>
+ <div class='map-layout js-map-layout'>
+ <div class='is-loading js-is-loading'>
+@@ -40,6 +44,7 @@ Loading ....
+ <div class='popup-backdrop js-popup' hidden>
+ <div class='popup' role='dialog' aria-modal='true' aria-labelledby='popup-title'>
+ <button class='popup-close js-popup-close' type='button' aria-label='Close'>&times;</button>
++<p class='popup-word js-popup-word'></p>
+ <h3 id='popup-title' class='js-path-name'></h3>
+ <audio class='audio-player js-audio-city' controls preload='none'></audio>
+ <p class='popup-error js-popup-error' hidden>Audio not available yet.</p>

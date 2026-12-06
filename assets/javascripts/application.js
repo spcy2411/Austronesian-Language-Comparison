@@ -10,13 +10,23 @@ document.addEventListener("DOMContentLoaded", function () {
   var popup = querySelector(".js-popup");
   var audio = querySelector(".js-audio-city");
   var title = querySelector(".js-path-name");
+  var wordTitle = querySelector(".js-popup-word");
   var errorMsg = querySelector(".js-popup-error");
+  var picker = querySelector(".js-word-picker");
 
-  function openPopup(name, file) {
-    title.textContent = name;
+  var words = [];
+  var currentWord = null; // { id, label }
+
+  // ---- Popup ---------------------------------------------------------
+  // Audio files live at assets/audio/<word id>/<country id>.wav
+  // e.g. assets/audio/water/PH.wav
+  function openPopup(countryName, countryId) {
+    if (!currentWord) return;
+    wordTitle.textContent = currentWord.label;
+    title.textContent = countryName;
     errorMsg.hidden = true;
     audio.pause();
-    audio.setAttribute("src", "assets/audio/" + file + ".wav");
+    audio.setAttribute("src", "assets/audio/" + currentWord.id + "/" + countryId + ".wav");
     audio.load();
     popup.hidden = false;
     audio.play().catch(function (err) {
@@ -40,6 +50,37 @@ document.addEventListener("DOMContentLoaded", function () {
     if (e.key === "Escape" && !popup.hidden) closePopup();
   });
 
+  // ---- Word picker ---------------------------------------------------
+  function selectWord(word) {
+    currentWord = word;
+    closePopup();
+    Array.prototype.forEach.call(picker.children, function (btn) {
+      var active = btn.getAttribute("data-id") === word.id;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", active);
+    });
+  }
+
+  function loadWords() {
+    return fetch("assets/javascripts/data/words.json")
+      .then(function (res) { return res.json(); })
+      .then(function (list) {
+        words = list;
+        words.forEach(function (word) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "word-btn";
+          btn.textContent = word.label;
+          btn.setAttribute("data-id", word.id);
+          btn.addEventListener("click", function () { selectWord(word); });
+          picker.appendChild(btn);
+        });
+        if (words.length) selectWord(words[0]);
+      })
+      .catch(function (err) { console.error(err); });
+  }
+
+  // ---- Map -----------------------------------------------------------
   Snap.load("assets/images/map.svg", function (map) {
     function loadPaths() {
       fetch("assets/javascripts/data/path.json")
@@ -51,14 +92,14 @@ document.addEventListener("DOMContentLoaded", function () {
             var el = svg.select(item.selector);
             if (!el) return; // not in this map
 
-            svg.text(item.textPositon.x, item.textPositon.y, item.text).attr({
+            var countryId = item.selector.slice(1);
+            var label = svg.text(item.textPositon.x, item.textPositon.y, item.text).attr({
               fontSize: item.fontSize + "rem",
               fill: "#333",
-              "pointer-events": "none"
+              cursor: "pointer"
             });
 
-            el.attr({ cursor: "pointer" });
-            el.click(function () {
+            function onSelect() {
               el.animate({ fill: "white" }, 400);
               paths.forEach(function (p) {
                 var other = svg.select(p.selector);
@@ -66,8 +107,12 @@ document.addEventListener("DOMContentLoaded", function () {
                   other.attr({ fill: p.color });
                 }
               });
-              openPopup(item.text, item.selector.slice(1));
-            });
+              openPopup(item.text, countryId);
+            }
+
+            el.attr({ cursor: "pointer" });
+            el.click(onSelect);      // click the country shape
+            label.click(onSelect);   // or the country name
 
             el.animate({ fill: item.color, stroke: "#333" }, 1000 + 100 * i, mina.bounce);
           });
@@ -79,4 +124,6 @@ document.addEventListener("DOMContentLoaded", function () {
     svg.append(map);
     loadPaths();
   });
+
+  loadWords();
 });

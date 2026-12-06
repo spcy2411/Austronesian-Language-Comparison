@@ -1,0 +1,82 @@
+[
+  {
+    "id": "one",
+    "label": "one"
+  },
+  {
+    "id": "two",
+    "label": "two"
+  },
+  {
+    "id": "three",
+    "label": "three"
+  },
+  {
+    "id": "four",
+    "label": "four"
+  },
+  {
+    "id": "five",
+    "label": "five"
+  },
+  {
+    "id": "eye",
+    "label": "eye"
+  },
+  {
+    "id": "ear",
+    "label": "ear"
+  },
+  {
+    "id": "nose",
+    "label": "nose"
+  },
+  {
+    "id": "mouth",
+    "label": "mouth"
+  },
+  {
+    "id": "hand",
+    "label": "hand"
+  },
+  {
+    "id": "water",
+    "label": "water"
+  },
+  {
+    "id": "fire",
+    "label": "fire"
+  },
+  {
+    "id": "sun",
+    "label": "sun"
+  },
+  {
+    "id": "moon",
+    "label": "moon"
+  },
+  {
+    "id": "rain",
+    "label": "rain"
+  },
+  {
+    "id": "stone",
+    "label": "stone"
+  },
+  {
+    "id": "tree",
+    "label": "tree"
+  },
+  {
+    "id": "fish",
+    "label": "fish"
+  },
+  {
+    "id": "dog",
+    "label": "dog"
+  },
+  {
+    "id": "bird",
+    "label": "bird"
+  }
+]
