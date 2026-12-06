@@ -629,3 +629,22 @@ a {
   margin: 0 0 0.25rem;
   font-size: 1.75rem;
   font-weight: bold; }
+
+.popup-country {
+  margin: 0 0 1rem;
+  color: #666;
+  font-size: 0.9rem; }
+
+.word-picker + .word-picker-label {
+  margin-top: 1.25rem; }
+
+/* Popup floats in the corner: the map stays visible and clickable */
+.popup-backdrop {
+  align-items: flex-end;
+  justify-content: flex-end;
+  background: none;
+  pointer-events: none; }
+
+.popup {
+  max-width: 320px;
+  pointer-events: auto; }

@@ -1,0 +1,41 @@
+[
+  {
+    "id": "ambonese-malay",
+    "label": "Ambonese Malay",
+    "country": "ID",
+    "countryName": "Indonesia",
+    "color": "#90CAF9",
+    "labelPosition": {
+      "x": 390,
+      "y": 668
+    },
+    "fontSize": 1.2,
+    "ring": false
+  },
+  {
+    "id": "palauan",
+    "label": "Palauan",
+    "country": "PW",
+    "countryName": "Palau",
+    "color": "#4FC3F7",
+    "labelPosition": {
+      "x": 480,
+      "y": 415
+    },
+    "fontSize": 1.2,
+    "ring": true
+  },
+  {
+    "id": "pohnpeian",
+    "label": "Pohnpeian",
+    "country": "FM",
+    "countryName": "Federated States of Micronesia",
+    "color": "#29B6F6",
+    "labelPosition": {
+      "x": 640,
+      "y": 418
+    },
+    "fontSize": 1.2,
+    "ring": true
+  }
+]
