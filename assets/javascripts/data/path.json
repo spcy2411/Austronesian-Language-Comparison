@@ -11,7 +11,7 @@
     }
   },
   {
-    "selector": "#ID",
+    "selector": "ID",
     "color": "90CAF9",
     "isClicked": false,
     "text": "Indonesia",
@@ -22,7 +22,7 @@
     }
   },
   {
-    "selector": "#FM",
+    "selector": "FM",
     "color": "4FC3F7",
     "isClicked": false,
     "text": "Federated States of Micronesia",
