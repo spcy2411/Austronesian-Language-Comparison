@@ -1,0 +1,78 @@
+diff --git a/assets/javascripts/application.js b/assets/javascripts/application.js
+index da0eb93..8d8e666 100644
+--- a/assets/javascripts/application.js
++++ b/assets/javascripts/application.js
+@@ -8,20 +8,20 @@ document.addEventListener("DOMContentLoaded", function () {
+   svg.attr({ viewBox: [0, 0, 1000, 1000] });
+ 
+   Snap.load("assets/images/map.svg", function (map) {
+-    var audio = querySelector(".js-audio-city"); // was .js-img-city
++    var audio = querySelector(".js-audio-city");
+ 
+     function bindClick(selector, name) {
++      var file = selector.replace(/^#/, ""); // "#PH" or "PH" -> "PH"
+       svg.select(selector).click(function () {
+-        var file = selector.substring(1); // "#paris" -> "paris"
+ 
+         audio.classList.remove("animate-name");
+ 
+         setTimeout(function () {
+           audio.pause();
+-          audio.setAttribute("src", "assets/audio/" + file + ".wav"); // was .jpg
++          audio.setAttribute("src", "assets/audio/" + file + ".wav");
+           audio.load();
+           audio.play().catch(function (err) {
+-            console.error("Playback failed:", err);
++            console.error("Playback failed for " + audio.src + ":", err);
+           });
+           audio.classList.add("animate-name");
+           querySelector(".js-path-name").textContent = " / " + name;
+@@ -34,6 +34,8 @@ document.addEventListener("DOMContentLoaded", function () {
+         .then(function (res) { return res.json(); })
+         .then(function (paths) {
+           paths.map(function (item, i) {
++            // Ensure an id selector ("PH" -> "#PH")
++            if (item.selector.charAt(0) !== "#") item.selector = "#" + item.selector;
+             svg.text(item.textPositon.x, item.textPositon.y, item.text).attr({
+               fontSize: item.fontSize + "rem",
+               fill: "#333"
+diff --git a/assets/stylesheets/application.css b/assets/stylesheets/application.css
+index 6a51429..24b7fa8 100644
+--- a/assets/stylesheets/application.css
++++ b/assets/stylesheets/application.css
+@@ -501,3 +501,22 @@ a {
+   @media (min-width: 42em) and (min-height: 27em) {
+     .main {
+       grid-template-columns: repeat(2, 1fr); } } }
++
++.audio-player {
++  display: block;
++  width: 100%; }
++  .audio-player.animate-name {
++    -webkit-animation: audioFade 1s;
++            animation: audioFade 1s; }
++
++@-webkit-keyframes audioFade {
++  0% {
++    opacity: 0; }
++  100% {
++    opacity: 1; } }
++
++@keyframes audioFade {
++  0% {
++    opacity: 0; }
++  100% {
++    opacity: 1; } }
+diff --git a/index.html b/index.html
+index ccea853..e902e47 100644
+--- a/index.html
++++ b/index.html
+@@ -26,7 +26,7 @@ Austronesian Language Comparison Website
+ <main class='main' role='main'>
+ <section class='layout layout-left'>
+ <div class='thumbnail thumbnail-popup'>
+-<img src="assets/images/guiyang.jpg" class="img-responsive js-img-city img-invert" width="960" height="639" alt="Guiyang" />
++<audio class="audio-player js-audio-city" controls preload="none"></audio>
+ <div class='caption text-center'>
+ <h3>
+ 贵阳
