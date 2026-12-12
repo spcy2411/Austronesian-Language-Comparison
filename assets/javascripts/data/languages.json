@@ -18,6 +18,24 @@
     }
   },
   {
+    "id": "manado-malay",
+    "label": "Manado Malay",
+    "country": "ID",
+    "countryName": "Indonesia",
+    "color": "#90CAF9",
+    "labelPosition": {
+      "x": 362,
+      "y": 497
+    },
+    "fontSize": 1.2,
+    "ring": {
+      "x": 429,
+      "y": 519,
+      "rx": 15,
+      "ry": 11
+    }
+  },
+  {
     "id": "javanese",
     "label": "Javanese",
     "country": "ID",

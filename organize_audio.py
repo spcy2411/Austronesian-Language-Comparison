@@ -9,6 +9,7 @@ folder you want to process (any of them, at least one):
 
     python3 organize_audio.py \\
         --ambonese-malay "/path/to/Ambon folder" \\
+        --manado-malay   "/path/to/Manado folder" \\
         --javanese       "/path/to/Javanese folder" \\
         --palauan        "/path/to/Palauan folder" \\
         --pohnpeian      "/path/to/Pohnpeian folder" \\
@@ -19,7 +20,7 @@ Filenames it understands:
     pau_bird_suebek-el-charm.wav               (prefix_word_nativeword)
     jav-sun-matahari.m4a.wav                   (prefix-word-nativeword)
     BAHASA AMBON - AIR_water.m4a.mp4.wav       (nativeword_word)
-Short codes (jav, kos, chk, pau, pon, amb) are labels and are ignored.
+Short codes (amb, xmm, jav, kos, chk, pau, pon) are labels and are ignored.
 The English word is matched against assets/javascripts/data/words.json.
 
 It also writes assets/javascripts/data/texts.json from the filenames (the text
@@ -33,10 +34,10 @@ Originals are never moved or changed (files are copied).
 import argparse, json, os, shutil, sys
 
 EXTS = (".wav", ".mp4", ".m4a", ".mp3")
-LANGUAGES = ["ambonese-malay", "javanese", "palauan", "pohnpeian", "chuukese", "kosraen"]
+LANGUAGES = ["ambonese-malay", "manado-malay", "javanese", "palauan", "pohnpeian", "chuukese", "kosraen"]
 # short codes used at the start/middle of filenames (e.g. pau_bird_..., cry_chk_...).
 # They are labels, not part of the word, so they are never put in texts.json.
-PREFIXES = {"amb", "jav", "pau", "pon", "chk", "chu", "kos"}
+PREFIXES = {"amb", "xmm", "mnd", "mdo", "jav", "pau", "pon", "chk", "chu", "kos"}
 
 
 def stem(name):
@@ -57,7 +58,7 @@ def parse(language_id, filename, words):
     sep = "_" if "_" in base else "-"
     t = [x.strip() for x in base.split(sep)]
     last = len(t) - 1
-    if language_id == "ambonese-malay":
+    if language_id == "ambonese-malay" or " - " in t[0]:
         order = [last] + list(range(last))
     else:
         order = [1] + [last] + [i for i in range(last + 1) if i not in (1, last)]
@@ -66,10 +67,12 @@ def parse(language_id, filename, words):
             word = t[i].lower()
             keep = lambda toks: sep.join(x for x in toks if x.lower() not in PREFIXES)
             after = keep(t[i + 1:])
-            before = keep(["_".join(t[:i]).rsplit(" - ", 1)[-1].strip()] if language_id == "ambonese-malay" else t[:i])
+            head = "_".join(t[:i])
+            has_header = " - " in head          # 'BAHASA AMBON - AIR' style
+            before = keep([head.rsplit(" - ", 1)[-1].strip()] if has_header else t[:i])
             if after:                         # pau_bird_suebek-el-charm
                 text = after
-            elif language_id == "ambonese-malay" or (i == last and i != 1):
+            elif has_header or language_id == "ambonese-malay" or (i == last and i != 1):
                 text = before                 # BAHASA AMBON - AIR_water
             else:                             # pau_bird  (no native word given)
                 text = ""
