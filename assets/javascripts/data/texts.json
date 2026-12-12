@@ -4,7 +4,7 @@
     "palauan": "suebek-el-charm",
     "pohnpeian": "menpihr",
     "kosraen": "won",
-    "chuukese": "mɞtɕaŋ",
+    "chuukese": "machang",
     "javanese": "manuk"
   },
   "cry": {
@@ -12,7 +12,7 @@
     "palauan": "lmangel",
     "pohnpeian": "seng",
     "kosraen": "tuhng",
-    "chuukese": "kɛtɕɯ",
+    "chuukese": "kechiw",
     "javanese": "nangis",
     "manado-malay": "manangis"
   },
@@ -21,7 +21,7 @@
     "palauan": "bilis",
     "pohnpeian": "kidi",
     "kosraen": "kosro",
-    "chuukese": "koɾak",
+    "chuukese": "konak",
     "javanese": "asu",
     "manado-malay": "kapuna"
   },
@@ -56,7 +56,7 @@
     "palauan": "ngau",
     "pohnpeian": "limau",
     "kosraen": "e",
-    "chuukese": "ekkej",
+    "chuukese": "ekkei",
     "javanese": "geni",
     "manado-malay": "api"
   },
@@ -74,7 +74,7 @@
     "kosraen": "limekohsr",
     "pohnpeian": "limau",
     "palauan": "eim",
-    "chuukese": "nɪmu",
+    "chuukese": "nimu",
     "javanese": "limo",
     "manado-malay": "lima"
   },
@@ -83,7 +83,7 @@
     "palauan": "ngak",
     "pohnpeian": "ngehi",
     "kosraen": "nga",
-    "chuukese": "ŋaŋ",
+    "chuukese": "ngang",
     "javanese": "aku"
   },
   "moon": {
@@ -107,7 +107,7 @@
     "palauan": "rois",
     "pohnpeian": "dohl",
     "kosraen": "finohl",
-    "chuukese": "tɕuuk",
+    "chuukese": "chuuk",
     "javanese": "gunung"
   },
   "red": {
@@ -129,7 +129,7 @@
     "ambonese-malay": "laba laba",
     "pohnpeian": "sipaider",
     "palauan": "bubuu",
-    "chuukese": "nɪtopɯɾæn",
+    "chuukese": "nitopúren",
     "javanese": "temangga",
     "manado-malay": "laba laba"
   },
@@ -155,7 +155,7 @@
     "palauan": "ralm",
     "pohnpeian": "pihl",
     "kosraen": "kof",
-    "chuukese": "koɾik",
+    "chuukese": "konik",
     "javanese": "banyu",
     "manado-malay": "air"
   },
@@ -164,7 +164,7 @@
     "palauan": "chulad",
     "pohnpeian": "kamwetel",
     "kosraen": "wet",
-    "chuukese": "nɯkaɾɯpʷɯn",
+    "chuukese": "nikanúpwun",
     "manado-malay": "cacing"
   }
 }
