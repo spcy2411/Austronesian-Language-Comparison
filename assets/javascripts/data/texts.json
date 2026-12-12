@@ -4,35 +4,40 @@
     "palauan": "suebek-el-charm",
     "pohnpeian": "menpihr",
     "kosraen": "won",
-    "chuukese": "mɞtɕaŋ"
+    "chuukese": "mɞtɕaŋ",
+    "javanese": "manuk"
   },
   "cry": {
     "ambonese-malay": "MENANGIS",
     "palauan": "lmangel",
     "pohnpeian": "seng",
     "kosraen": "tuhng",
-    "chuukese": "kɛtɕɯ"
+    "chuukese": "kɛtɕɯ",
+    "javanese": "nangis"
   },
   "dog": {
     "ambonese-malay": "ANJING",
     "palauan": "bilis",
     "pohnpeian": "kidi",
     "kosraen": "kosro",
-    "chuukese": "koɾak"
+    "chuukese": "koɾak",
+    "javanese": "asu"
   },
   "egg": {
     "ambonese-malay": "TELUR",
     "palauan": "ngais",
     "pohnpeian": "kutohr",
     "kosraen": "ahtro",
-    "chuukese": "sookun"
+    "chuukese": "sookun",
+    "javanese": "ndog"
   },
   "eye": {
     "ambonese-malay": "MATA",
     "palauan": "mad",
     "pohnpeian": "mas",
     "kosraen": "ahtron muhta",
-    "chuukese": "maas"
+    "chuukese": "maas",
+    "javanese": "mripat"
   },
   "father": {
     "ambonese-malay": "PAPA",
@@ -46,34 +51,39 @@
     "palauan": "ngau",
     "pohnpeian": "limau",
     "kosraen": "e",
-    "chuukese": "ekkej"
+    "chuukese": "ekkej",
+    "javanese": "geni"
   },
   "fish": {
     "ambonese-malay": "IKAN",
     "palauan": "ngikel",
     "pohnpeian": "mwahmw",
     "kosraen": "ik",
-    "chuukese": "iik"
+    "chuukese": "iik",
+    "javanese": "iwak"
   },
   "five": {
     "ambonese-malay": "LIMA",
     "kosraen": "limekohsr",
     "pohnpeian": "limau",
     "palauan": "eim",
-    "chuukese": "nɪmu"
+    "chuukese": "nɪmu",
+    "javanese": "limo"
   },
   "i": {
     "ambonese-malay": "BETA",
     "palauan": "ngak",
     "pohnpeian": "ngehi",
     "kosraen": "nga",
-    "chuukese": "ŋaŋ"
+    "chuukese": "ŋaŋ",
+    "javanese": "aku"
   },
   "moon": {
     "ambonese-malay": "BULAN",
     "palauan": "buil",
     "pohnpeian": "maram",
-    "kosraen": "mahlwem"
+    "kosraen": "mahlwem",
+    "javanese": "bulan"
   },
   "mother": {
     "ambonese-malay": "MAMA",
@@ -87,45 +97,52 @@
     "palauan": "rois",
     "pohnpeian": "dohl",
     "kosraen": "finohl",
-    "chuukese": "tɕuuk"
+    "chuukese": "tɕuuk",
+    "javanese": "gunung"
   },
   "red": {
     "ambonese-malay": "MERAH",
     "palauan": "bekerkard",
     "pohnpeian": "weitahta",
-    "kosraen": "sruhsrah"
+    "kosraen": "sruhsrah",
+    "javanese": "abang"
   },
   "skin": {
     "ambonese-malay": "KULIT",
     "palauan": "budel",
     "pohnpeian": "kihl",
-    "kosraen": "kolo"
+    "kosraen": "kolo",
+    "javanese": "kulit"
   },
   "spider": {
     "ambonese-malay": "LABA LABA",
     "pohnpeian": "sipaider",
     "palauan": "bubuu",
-    "chuukese": "nɪtopɯɾæn"
+    "chuukese": "nɪtopɯɾæn",
+    "javanese": "temangga"
   },
   "star": {
     "ambonese-malay": "BINTANG",
     "palauan": "btuch",
     "pohnpeian": "usu",
-    "kosraen": "itu"
+    "kosraen": "itu",
+    "javanese": "bintang"
   },
   "sun": {
     "ambonese-malay": "MATAHARI",
     "palauan": "sils",
     "pohnpeian": "ketipin",
     "kosraen": "faht",
-    "chuukese": "akkar"
+    "chuukese": "akkar",
+    "javanese": "matahari"
   },
   "water": {
     "ambonese-malay": "AIR",
     "palauan": "ralm",
     "pohnpeian": "pihl",
     "kosraen": "kof",
-    "chuukese": "koɾik"
+    "chuukese": "koɾik",
+    "javanese": "banyu"
   },
   "worm": {
     "ambonese-malay": "CACING",

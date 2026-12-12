@@ -8,25 +8,24 @@ Usage (run from the repo folder, or pass --repo). Give one option per language
 folder you want to process (any of them, at least one):
 
     python3 organize_audio.py \\
-        --ambonese-malay "/Users/fa/Downloads/drive-download-20261212T063841Z-1-001/Ambon" \\
-        --javanese       "/Users/fa/Downloads/drive-download-20261212T063841Z-1-001/Javanese" \\
-        --palauan        "/Users/fa/Downloads/drive-download-20261212T063841Z-1-001/Palauan" \\
-        --pohnpeian      "/Users/fa/Downloads/drive-download-20261212T063841Z-1-001/Pohnpeian" \\
-        --chuukese       "/Users/fa/Downloads/drive-download-20261212T063841Z-1-001/Chuukese" \\
-        --kosraen        "/Users/fa/Downloads/drive-download-20261212T063841Z-1-001/Kosraen"
+        --ambonese-malay "/path/to/Ambon folder" \\
+        --javanese       "/path/to/Javanese folder" \\
+        --palauan        "/path/to/Palauan folder" \\
+        --pohnpeian      "/path/to/Pohnpeian folder" \\
+        --chuukese       "/path/to/Chuukese folder" \\
+        --kosraen        "/path/to/Kosraean folder"      (--kosraean also works)
 
-    python3 organize_audio.py \\
-            --javanese       "/Users/fa/Downloads/drive-download-20261212T063841Z-1-001/Javanese" \\
-            --chuukese       "/Users/fa/Downloads/drive-download-20261212T063841Z-1-001/Chuukese" \\
-            --kosraen        "/Users/fa/Downloads/drive-download-20261212T063841Z-1-001/Kosraen"    
 Filenames it understands:
     pau_bird_suebek-el-charm.wav               (prefix_word_nativeword)
+    jav-sun-matahari.m4a.wav                   (prefix-word-nativeword)
     BAHASA AMBON - AIR_water.m4a.mp4.wav       (nativeword_word)
+Short codes (jav, kos, chk, pau, pon, amb) are labels and are ignored.
 The English word is matched against assets/javascripts/data/words.json.
 
 It also writes assets/javascripts/data/texts.json from the filenames (the text
 shown in the popup). Existing entries in texts.json are kept, so your manual
-edits are never overwritten. Use --no-text to skip this.
+edits are never overwritten (use --overwrite-text to rebuild them from the
+filenames instead). Use --no-text to skip this.
 
 Add --dry-run first to preview without copying anything.
 Originals are never moved or changed (files are copied).
@@ -35,6 +34,9 @@ import argparse, json, os, shutil, sys
 
 EXTS = (".wav", ".mp4", ".m4a", ".mp3")
 LANGUAGES = ["ambonese-malay", "javanese", "palauan", "pohnpeian", "chuukese", "kosraen"]
+# short codes used at the start/middle of filenames (e.g. pau_bird_..., cry_chk_...).
+# They are labels, not part of the word, so they are never put in texts.json.
+PREFIXES = {"amb", "jav", "pau", "pon", "chk", "chu", "kos"}
 
 
 def stem(name):
@@ -50,7 +52,10 @@ def stem(name):
 
 def parse(language_id, filename, words):
     """Return (word_id, native_text) or (None, reason)."""
-    t = [x.strip() for x in stem(filename).split("_")]
+    base = stem(filename)
+    # 'pau_bird_native' uses underscores; 'jav-sun-matahari' uses hyphens
+    sep = "_" if "_" in base else "-"
+    t = [x.strip() for x in base.split(sep)]
     last = len(t) - 1
     if language_id == "ambonese-malay":
         order = [last] + list(range(last))
@@ -59,8 +64,9 @@ def parse(language_id, filename, words):
     for i in order:
         if 0 <= i <= last and t[i].lower() in words:
             word = t[i].lower()
-            after = "_".join(t[i + 1:])
-            before = "_".join(t[:i]).rsplit(" - ", 1)[-1].strip()
+            keep = lambda toks: sep.join(x for x in toks if x.lower() not in PREFIXES)
+            after = keep(t[i + 1:])
+            before = keep(["_".join(t[:i]).rsplit(" - ", 1)[-1].strip()] if language_id == "ambonese-malay" else t[:i])
             if after:                         # pau_bird_suebek-el-charm
                 text = after
             elif language_id == "ambonese-malay" or (i == last and i != 1):
@@ -80,9 +86,12 @@ def looks_like_wav(path):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     for lang in LANGUAGES:
-        ap.add_argument("--" + lang, metavar="DIR")
+        names = ["--" + lang] + (["--kosraean"] if lang == "kosraen" else [])
+        ap.add_argument(*names, dest=lang.replace("-", "_"), metavar="DIR")
     ap.add_argument("--repo", default=".", help="repo folder (default: current folder)")
     ap.add_argument("--no-text", action="store_true", help="don't create/update texts.json")
+    ap.add_argument("--overwrite-text", action="store_true",
+                    help="replace existing texts.json entries for the files processed (fixes wrong text)")
     ap.add_argument("--dry-run", action="store_true", help="show what would happen, copy nothing")
     a = ap.parse_args()
 
@@ -131,7 +140,7 @@ def main():
             texts = json.load(open(texts_path, encoding="utf-8"))
         added = 0
         for (word, lang), (_, t) in sorted(found.items()):
-            if t and not texts.get(word, {}).get(lang):
+            if t and (a.overwrite_text or not texts.get(word, {}).get(lang)):
                 texts.setdefault(word, {})[lang] = t
                 added += 1
         print(f"\ntexts.json: {added} text(s) {'would be ' if a.dry_run else ''}added from filenames.")
