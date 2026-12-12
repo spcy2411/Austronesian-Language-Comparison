@@ -636,7 +636,7 @@ a {
   font-size: 0.9rem; }
 
 .word-picker + .word-picker-label {
-  margin-top: 1.5 rem; }
+  margin-top: 1.5rem; }
 
 /* Popup floats in the corner: the map stays visible and clickable */
 .popup-backdrop {
