@@ -12,9 +12,27 @@
     "fontSize": 1.2,
     "ring": {
       "x": 464,
-      "y": 566,
+      "y": 573,
       "rx": 13,
       "ry": 13
+    }
+  },
+  {
+    "id": "javanese",
+    "label": "Javanese",
+    "country": "ID",
+    "countryName": "Indonesia",
+    "color": "#90CAF9",
+    "labelPosition": {
+      "x": 215,
+      "y": 660
+    },
+    "fontSize": 1.2,
+    "ring": {
+      "x": 273,
+      "y": 612,
+      "rx": 56,
+      "ry": 20
     }
   },
   {
@@ -25,7 +43,7 @@
     "color": "#4FC3F7",
     "labelPosition": {
       "x": 480,
-      "y": 415
+      "y": 418
     },
     "fontSize": 1.2,
     "ring": true
@@ -37,10 +55,51 @@
     "countryName": "Federated States of Micronesia",
     "color": "#29B6F6",
     "labelPosition": {
-      "x": 640,
-      "y": 418
+      "x": 745,
+      "y": 400
     },
     "fontSize": 1.2,
-    "ring": true
+    "ring": {
+      "x": 783,
+      "y": 461,
+      "rx": 12,
+      "ry": 12
+    }
+  },
+  {
+    "id": "chuukese",
+    "label": "Chuukese",
+    "country": "FM",
+    "countryName": "Federated States of Micronesia",
+    "color": "#29B6F6",
+    "labelPosition": {
+      "x": 625,
+      "y": 425
+    },
+    "fontSize": 1.2,
+    "ring": {
+      "x": 714,
+      "y": 456,
+      "rx": 12,
+      "ry": 12
+    }
+  },
+  {
+    "id": "kosraen",
+    "label": "Kosraen",
+    "country": "FM",
+    "countryName": "Federated States of Micronesia",
+    "color": "#29B6F6",
+    "labelPosition": {
+      "x": 765,
+      "y": 512
+    },
+    "fontSize": 1.2,
+    "ring": {
+      "x": 834,
+      "y": 478,
+      "rx": 12,
+      "ry": 12
+    }
   }
 ]

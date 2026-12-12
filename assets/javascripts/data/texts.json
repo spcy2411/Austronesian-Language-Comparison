@@ -2,97 +2,120 @@
   "bird": {
     "ambonese-malay": "BURUNG",
     "palauan": "suebek-el-charm",
-    "pohnpeian": "menpihr"
+    "pohnpeian": "menpihr",
+    "kosraen": "won"
   },
   "cry": {
     "ambonese-malay": "MENANGIS",
     "palauan": "lmangel",
-    "pohnpeian": "seng"
+    "pohnpeian": "seng",
+    "kosraen": "tuhng"
   },
   "dog": {
     "ambonese-malay": "ANJING",
     "palauan": "bilis",
-    "pohnpeian": "kidi"
+    "pohnpeian": "kidi",
+    "kosraen": "kosro"
   },
   "egg": {
     "ambonese-malay": "TELUR",
     "palauan": "ngais",
-    "pohnpeian": "kutohr"
+    "pohnpeian": "kutohr",
+    "kosraen": "ahtro"
   },
   "eye": {
     "ambonese-malay": "MATA",
     "palauan": "mad",
-    "pohnpeian": "mas"
+    "pohnpeian": "mas",
+    "kosraen": "ahtron muhta"
   },
   "father": {
     "ambonese-malay": "PAPA",
     "palauan": "chedam",
-    "pohnpeian": "pahpa"
+    "pohnpeian": "pahpa",
+    "kosraen": "pahpah"
   },
   "fire": {
     "ambonese-malay": "API",
     "palauan": "ngau",
-    "pohnpeian": "limau"
+    "pohnpeian": "limau",
+    "kosraen": "e"
   },
   "fish": {
     "ambonese-malay": "IKAN",
     "palauan": "ngikel",
-    "pohnpeian": "mwahmw"
+    "pohnpeian": "mwahmw",
+    "kosraen": "ik"
   },
   "five": {
-    "ambonese-malay": "LIMA"
+    "ambonese-malay": "LIMA",
+    "kosraen": "limekohsr",
+    "pohnpeian": "limau",
+    "palauan": "eim"
   },
   "i": {
     "ambonese-malay": "BETA",
     "palauan": "ngak",
-    "pohnpeian": "ngehi"
+    "pohnpeian": "ngehi",
+    "kosraen": "nga"
   },
   "moon": {
     "ambonese-malay": "BULAN",
     "palauan": "buil",
-    "pohnpeian": "maram"
+    "pohnpeian": "maram",
+    "kosraen": "mahlwem"
   },
   "mother": {
     "ambonese-malay": "MAMA",
-    "palauan": "chedil"
+    "palauan": "chedil",
+    "kosraen": "ninac",
+    "pohnpeian": "nohno"
   },
   "mountain": {
     "ambonese-malay": "GUNUNG",
     "palauan": "rois",
-    "pohnpeian": "dohl"
+    "pohnpeian": "dohl",
+    "kosraen": "finohl"
   },
   "red": {
     "ambonese-malay": "MERAH",
     "palauan": "bekerkard",
-    "pohnpeian": "weitahta"
+    "pohnpeian": "weitahta",
+    "kosraen": "sruhsrah"
   },
   "skin": {
     "ambonese-malay": "KULIT",
     "palauan": "budel",
-    "pohnpeian": "kihl"
+    "pohnpeian": "kihl",
+    "kosraen": "kolo"
   },
   "spider": {
     "ambonese-malay": "LABA LABA",
-    "pohnpeian": "sipaider"
+    "pohnpeian": "sipaider",
+    "palauan": "bubuu"
   },
   "star": {
     "ambonese-malay": "BINTANG",
     "palauan": "btuch",
-    "pohnpeian": "usu"
+    "pohnpeian": "usu",
+    "kosraen": "itu"
   },
   "sun": {
     "ambonese-malay": "MATAHARI",
     "palauan": "sils",
-    "pohnpeian": "ketipin"
+    "pohnpeian": "ketipin",
+    "kosraen": "faht"
   },
   "water": {
     "ambonese-malay": "AIR",
     "palauan": "ralm",
-    "pohnpeian": "pihl"
+    "pohnpeian": "pihl",
+    "kosraen": "kof"
   },
   "worm": {
     "ambonese-malay": "CACING",
     "palauan": "chulad",
-    "pohnpeian": "kamwetel"
+    "pohnpeian": "kamwetel",
+    "kosraen": "wet"
   }
 }

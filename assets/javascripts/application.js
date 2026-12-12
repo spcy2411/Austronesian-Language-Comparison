@@ -158,9 +158,15 @@ document.addEventListener("DOMContentLoaded", function () {
           fill: "#333",
           cursor: "pointer"
         });
-        el.attr({ cursor: "pointer" });
-        el.click(function () { selectLanguage(lang); });    // click the country shape
-        label.click(function () { selectLanguage(lang); }); // or the language name
+        label.click(function () { selectLanguage(lang); }); // click the language name
+        // Clicking the country shape only works when the country has a single
+        // language (e.g. Palau). Indonesia and Micronesia have several, so
+        // use the language names / buttons there.
+        var shared = languages.filter(function (l) { return l.country === lang.country; }).length > 1;
+        if (!shared) {
+          el.attr({ cursor: "pointer" });
+          el.click(function () { selectLanguage(lang); });
+        }
 
         el.animate({ fill: lang.color, stroke: "#333" }, 1000 + 100 * i, mina.bounce);
       });
