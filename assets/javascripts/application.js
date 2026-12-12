@@ -153,12 +153,12 @@ document.addEventListener("DOMContentLoaded", function () {
         var el = getEl(lang);
         if (!el) return;
 
-        var label = svg.text(lang.labelPosition.x, lang.labelPosition.y, lang.label).attr({
-          fontSize: lang.fontSize + "rem",
-          fill: "#333",
-          cursor: "pointer"
-        });
-        label.click(function () { selectLanguage(lang); }); // click the language name
+        //var label = svg.text(lang.labelPosition.x, lang.labelPosition.y, lang.label).attr({
+        //  fontSize: lang.fontSize + "rem",
+        //  fill: "#333",
+        //  cursor: "pointer"
+        //});
+        //label.click(function () { selectLanguage(lang); }); // click the language name
         // Clicking the country shape only works when the country has a single
         // language (e.g. Palau). Indonesia and Micronesia have several, so
         // use the language names / buttons there.
