@@ -5,7 +5,8 @@
     "pohnpeian": "menpihr",
     "kosraen": "won",
     "chuukese": "machang",
-    "javanese": "manuk"
+    "javanese": "manuk",
+    "manado-malay": "burung"
   },
   "cry": {
     "ambonese-malay": "menangis",
@@ -108,14 +109,16 @@
     "pohnpeian": "dohl",
     "kosraen": "finohl",
     "chuukese": "chuuk",
-    "javanese": "gunung"
+    "javanese": "gunung",
+    "manado-malay": "gunung"
   },
   "red": {
     "ambonese-malay": "merah",
     "palauan": "bekerkard",
     "pohnpeian": "weitahta",
     "kosraen": "sruhsrah",
-    "javanese": "abang"
+    "javanese": "abang",
+    "manado-malay": "merah"
   },
   "skin": {
     "ambonese-malay": "kulit",
@@ -168,4 +171,3 @@
     "manado-malay": "cacing"
   }
 }
-
