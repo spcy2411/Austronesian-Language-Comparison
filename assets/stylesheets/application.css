@@ -707,8 +707,7 @@ a {
   .word-btn.active {
     background: linear-gradient(135deg, #4f7cff, #0336ff);
     border-color: transparent;
-    color: #fff;
-    box-shadow: 0 4px 14px rgba(3, 54, 255, 0.5); }
+    color: #fff; }
 
 /* ---------- Background: soft glowing gradient ---------- */
 body {
