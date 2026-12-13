@@ -28,8 +28,7 @@ html {
  * Remove default margin.
  */
 body {
-  margin: 0; 
-  background-color: black; }
+  margin: 0; }
 
 /* HTML5 display definitions
    ========================================================================== */
@@ -456,7 +455,6 @@ body {
   padding-left: 2rem;
   padding-right: 2rem; }
   .header h1 {
-    color: white;
     font-size: 3rem;
     margin-bottom: 1rem; }
 
@@ -657,3 +655,22 @@ a {
   font-style: italic; }
   .popup-text:empty {
     display: none; }
+
+/* Dark theme */
+body {
+  background: #000;
+  color: #fff; }
+
+.header,
+.header h1 {
+  color: #fff; }
+
+.page-header {
+  border-bottom-color: #333; }
+
+.thumbnail {
+  border-color: #333; }
+
+/* The popup keeps its white background, so it needs dark text */
+.popup {
+  color: #000; }
