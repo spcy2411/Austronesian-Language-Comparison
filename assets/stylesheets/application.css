@@ -656,21 +656,22 @@ a {
   .popup-text:empty {
     display: none; }
 
-/* Dark theme */
+/* Navy background */
 body {
-  background: #fff;
-  color: #000080; }
+  background: #0a1f44;
+  color: #fff; }
 
-.header,
-.header h1 {
-  color: #000080; }
+a {
+  color: #8fa8ff; }
+  a:hover, a:focus {
+    color: #b8c8ff; }
 
 .page-header {
-  border-bottom-color: #333; }
+  border-bottom-color: #2a3f6b; }
 
 .thumbnail {
-  border-color: #333; }
+  border-color: #2a3f6b; }
 
-/* The popup keeps its white background, so it needs dark text */
+/* The popup stays white, so it needs dark text again */
 .popup {
   color: #000; }
