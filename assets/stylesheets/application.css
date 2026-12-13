@@ -799,3 +799,15 @@ body {
   color: inherit;
   font-weight: normal;
   text-decoration: underline; }
+
+/* land styling */
+.svg-map path {
+  fill: #2c4f9e;
+  stroke: rgba(255, 255, 255, 0.4);
+  stroke-width: 0.4;
+  cursor: pointer;
+  transition: fill 150ms ease, filter 150ms ease; }
+
+.svg-map path:hover {
+  fill: #5ee6d8;
+  filter: drop-shadow(0 0 6px rgba(94, 230, 216, 0.6)); }
