@@ -756,7 +756,6 @@ body {
   color: #fff;
   background: rgba(14, 34, 77, 0.92);
   border: 1px solid rgba(255, 255, 255, 0.15);
-  border-top: 3px solid #5ee6d8;
   border-radius: 16px;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px); }
