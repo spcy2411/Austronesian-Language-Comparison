@@ -709,3 +709,83 @@ a {
     border-color: transparent;
     color: #fff;
     box-shadow: 0 4px 14px rgba(3, 54, 255, 0.5); }
+
+/* ---------- Background: soft glowing gradient ---------- */
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(900px 500px at 15% -10%, rgba(79, 124, 255, 0.35), transparent 60%),
+    radial-gradient(700px 450px at 90% 10%, rgba(0, 200, 190, 0.18), transparent 60%),
+    linear-gradient(180deg, #0a1f44 0%, #061330 100%);
+  background-attachment: fixed;
+  color: #fff; }
+
+/* ---------- Header: gradient title ---------- */
+.header h1 {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(90deg, #ffffff 0%, #9fb8ff 55%, #5ee6d8 100%);
+  -webkit-background-clip: text;
+          background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent; }
+
+.page-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+
+/* ---------- Map in a glass card ---------- */
+.layout-map {
+  padding: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35),
+              inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px); }
+
+/* ---------- Word picker label ---------- */
+.word-picker-label {
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #9fb8ff; }
+
+/* ---------- Popup: glass card with accent bar ---------- */
+.popup {
+  color: #fff;
+  background: rgba(14, 34, 77, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-top: 3px solid #5ee6d8;
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px); }
+
+.popup-country {
+  color: #b8c4e0; }
+
+.popup-close {
+  color: #fff;
+  opacity: 0.7;
+  transition: opacity 150ms ease; }
+  .popup-close:hover {
+    opacity: 1; }
+
+/* ---------- Entrance animation ---------- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; } }
+
+.header,
+.word-picker-layout,
+.layout-map {
+  animation: fadeUp 600ms ease-out both; }
+
+.word-picker-layout { animation-delay: 120ms; }
+.layout-map         { animation-delay: 240ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .word-picker-layout,
+  .layout-map {
+    animation: none; } }
