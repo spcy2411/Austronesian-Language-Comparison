@@ -658,12 +658,12 @@ a {
 
 /* Dark theme */
 body {
-  background: #000;
-  color: #fff; }
+  background: #00008b;
+  color: #00008b; }
 
 .header,
 .header h1 {
-  color: #fff; }
+  color: #00008b; }
 
 .page-header {
   border-bottom-color: #333; }
