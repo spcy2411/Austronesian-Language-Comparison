@@ -787,3 +787,15 @@ body {
   .word-picker-layout,
   .layout-map {
     animation: none; } }
+
+
+/* Aligns map credit */
+.map-credit {
+  margin: 0.75rem 0 0;
+  font-size: 0.75rem;
+  text-align: right;
+  color: rgba(255, 255, 255, 0.5); }
+.map-credit a {
+  color: inherit;
+  font-weight: normal;
+  text-decoration: underline; }
